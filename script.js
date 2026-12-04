@@ -27,6 +27,7 @@ const WITP_EPISODES = [
   ["ovS9lSbq-fQ", "Episode 3", "18 min / camera and edit by me"],
 ];
 const VSA_VIDEOS = [
+  ["sZbNW_AUgt0", "STANDART", "Official video, 2023"],
   ["Ei1IpoHXosM", "ПАЛИМ (Palim)", "Official video, July 2023"],
   ["1DKxT73_uu0", "ТРЕТОТО ОКО (Tretoto Oko)", "Official video, September 2023"],
 ];

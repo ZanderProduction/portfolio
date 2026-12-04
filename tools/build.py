@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "55"  # bump to make browsers fetch fresh css/js
+V = "56"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -197,10 +197,10 @@ CASES = [
          home=False, tag="Vlog series / YouTube",
          line="My vlog series about gigs, travel and training. Nothing is scripted, so every episode gets found in the edit.",
          role="Filming and editing, every episode"),
-    dict(slug="vsa-music-videos", title="VSA music videos", video="sZbNW_AUgt0", thumb=yt_thumb("sZbNW_AUgt0"),
-         tag="Music videos / 3 videos / Bulgarian artist VSA", home=False,
-         line="My first music video project: a summer in the studio with a friend, three videos and no proper equipment.",
-         role="Shot on an iPhone 14 Pro and an old Lumix"),
+    dict(slug="music-videos", title="Music videos", video="chGSqC4mlJE", thumb=yt_thumb("chGSqC4mlJE"),
+         tag="Music videos / EXAGGERATE + 3 videos for VSA", home=False,
+         line="The official video for my own track EXAGGERATE, and where it started: three videos with the Bulgarian artist VSA.",
+         role="EXAGGERATE (2025) and VSA (2023)"),
     dict(slug="bulgarian-society-leeuwarden", title="Bulgarian Society Leeuwarden", home=False,
          thumb=CDN + "00159df6-464c-42c9-b506-bd160dd2d3d9_rw_1920.png?h=3564799de40e4e31deed437d846df51f",
          tag="Social media / posters and reels / 2023 - 2025",
@@ -398,13 +398,18 @@ def page_wwz():
 
 
 def page_vsa():
-    return case_page(CASES[4], "VSA music videos - Alexandar Ivanov",
-        "Three music videos for the Bulgarian artist VSA, shot on an iPhone 14 Pro and an old Lumix camera.",
-        "One summer I was in the studio with a friend of mine, the Bulgarian artist VSA, and we decided to film some music videos. It was my first music video project and we didn't have proper equipment: everything was filmed on an iPhone 14 Pro and an old Lumix camera. But the passion was there.",
+    vsa = '''<div class="mv">
+    <p class="label">Where it started: VSA</p>
+    <p class="mv__story">One summer I was in the studio with a friend of mine, the Bulgarian artist VSA, and we decided to film some music videos. It was my first music video project and we didn't have proper equipment: everything was filmed on an iPhone 14 Pro and an old Lumix camera. But the passion was there.</p>
+    <div class="episodes" data-list="VSA_VIDEOS" data-label="The VSA videos"></div>
+  </div>'''
+    return case_page(CASES[4], "Music videos - Alexandar Ivanov",
+        "Music videos by Alexandar Ivanov: the official video for his own track EXAGGERATE, and three videos for the Bulgarian artist VSA.",
+        "The official video for my own track EXAGGERATE, released on 31 December 2025. Below it are the videos where it all started.",
         [],
-        [("Artist", "VSA / BlackSheep"), ("Videos", "3, released in 2023"), ("Shot on", "iPhone 14 Pro, old Lumix"), ("First", "music video project")],
-        '<div class="episodes" data-list="VSA_VIDEOS" data-label="The other two videos"></div>',
-        caption="STANDART, the official video.")
+        [("EXAGGERATE", "DJZander, 2025"), ("VSA", "3 videos, 2023"), ("Artists", "DJZander, VSA / BlackSheep"), ("First videos", "iPhone 14 Pro, old Lumix")],
+        vsa,
+        caption="DJZander - EXAGGERATE, the official video.")
 
 
 def page_bsl():
@@ -711,7 +716,8 @@ if __name__ == "__main__":
     write("work/are-you-mental/index.html", page_aym())
     write("work/week-with-zander/index.html", page_wwz())
     write("work/the-mix-up/index.html", page_mixup())
-    write("work/vsa-music-videos/index.html", page_vsa())
+    write("work/music-videos/index.html", page_vsa())
+    write("work/vsa-music-videos/index.html", REDIRECT.format(to="../music-videos/"))
     write("work/bulgarian-society-leeuwarden/index.html", page_bsl())
     write("work/social-content/index.html", REDIRECT.format(to="../../dj/#content"))
     write("dj/index.html", page_dj())
