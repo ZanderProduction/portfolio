@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "56"  # bump to make browsers fetch fresh css/js
+V = "57"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -328,7 +328,7 @@ def page_work():
 """ + contact_band(p) + foot(p)
 
 
-def case_page(x, title, desc, intro, credits, facts, extra="", caption=None, media=None, credits_label="Credits"):
+def case_page(x, title, desc, intro, credits, facts, extra="", caption=None, media=None, credits_label="Credits", facts_label="The project"):
     p = "../../"
     dl = lambda rows: "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
     if media is None:
@@ -345,7 +345,7 @@ def case_page(x, title, desc, intro, credits, facts, extra="", caption=None, med
 
   <div class="case">{cols}
     <div>
-      <p class="label">The project</p>
+      <p class="label">{facts_label}</p>
       <dl class="credits">{dl(facts)}</dl>
     </div>
   </div>
@@ -401,15 +401,17 @@ def page_vsa():
     vsa = '''<div class="mv">
     <p class="label">Where it started: VSA</p>
     <p class="mv__story">One summer I was in the studio with a friend of mine, the Bulgarian artist VSA, and we decided to film some music videos. It was my first music video project and we didn't have proper equipment: everything was filmed on an iPhone 14 Pro and an old Lumix camera. But the passion was there.</p>
+    <dl class="credits mv__facts"><div><dt>Artist</dt><dd>VSA / BlackSheep</dd></div><div><dt>Videos</dt><dd>3, released in 2023</dd></div><div><dt>Shot on</dt><dd>iPhone 14 Pro, old Lumix</dd></div><div><dt>For me</dt><dd>my first music videos</dd></div></dl>
     <div class="episodes" data-list="VSA_VIDEOS" data-label="The VSA videos"></div>
   </div>'''
     return case_page(CASES[4], "Music videos - Alexandar Ivanov",
         "Music videos by Alexandar Ivanov: the official video for his own track EXAGGERATE, and three videos for the Bulgarian artist VSA.",
-        "The official video for my own track EXAGGERATE, released on 31 December 2025. Below it are the videos where it all started.",
-        [],
-        [("EXAGGERATE", "DJZander, 2025"), ("VSA", "3 videos, 2023"), ("Artists", "DJZander, VSA / BlackSheep"), ("First videos", "iPhone 14 Pro, old Lumix")],
+        "EXAGGERATE started as vlog footage and turned into a song about my life-changing journey. I made the music, filmed it, edited it and set the vibe of the whole video myself.",
+        [("Music", "me"), ("Filming", "me"), ("Editing", "me"), ("Vibe", "defined by me")],
+        [("Track", "EXAGGERATE, my own"), ("Started as", "vlog footage"), ("About", "a life-changing journey"), ("Released", "31 December 2025")],
         vsa,
-        caption="DJZander - EXAGGERATE, the official video.")
+        caption="DJZander - EXAGGERATE, the official video.",
+        credits_label="EXAGGERATE: my role", facts_label="The video")
 
 
 def page_bsl():

@@ -555,3 +555,4 @@ html{overflow-x:clip}
 .mv{margin-top:clamp(48px,7vw,90px);padding-top:28px;border-top:1px solid var(--ink)}
 .mv__story{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--muted);max-width:62ch;margin-top:10px}
 .mv .episodes{margin-top:clamp(24px,3vw,36px)}
+.mv__facts{max-width:520px;margin-top:20px}
