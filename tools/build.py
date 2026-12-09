@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "58"  # bump to make browsers fetch fresh css/js
+V = "59"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -375,9 +375,13 @@ AYM_SHOOT = """
       <figure class="faceoff__side faceoff__side--r"><img loading="lazy" width="1279" height="1600" src="../../images/aym/side-red.jpg" alt="Red corner, fists up"></figure>
     </div>
     <div class="swap">
-      <img loading="lazy" width="1600" height="1066" src="../../images/aym/front-red.jpg" alt="Portrait in red light">
-      <img loading="lazy" width="1600" height="966" class="swap__b" src="../../images/aym/front-blue.jpg" alt="Portrait in blue light">
+      <img loading="lazy" width="1600" height="966" src="../../images/aym/front-blue.jpg" alt="Portrait in blue light">
+      <img loading="lazy" width="1600" height="1066" class="swap__b" src="../../images/aym/front-red.jpg?v=2" alt="Portrait in red light">
     </div>
+    <figure class="ep2thumb">
+      <img loading="lazy" width="1600" height="1066" src="../../images/aym/thumbnail-episode-2.jpg" alt="Thumbnail for episode 2: lying in a ring of chillies">
+      <figcaption class="case__caption">Thumbnail Episode 2</figcaption>
+    </figure>
   </div>"""
 
 
