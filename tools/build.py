@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "63"  # bump to make browsers fetch fresh css/js
+V = "64"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -632,6 +632,15 @@ def page_dj():
           <div><b>16.4K</b><span>listeners</span></div>
           <div><b>3.6K</b><span>hours listened</span></div>
           <div><b>75</b><span>countries</span></div>
+        </div>
+      </div>
+      <div class="wr wr--night">
+        <p class="wr__year">2026</p>
+        <div class="wr__stats">
+          <div><b>94.5K</b><span>streams</span></div>
+          <div><b>22.6K</b><span>listeners</span></div>
+          <div><b>3.7K</b><span>hours listened</span></div>
+          <div><b>69</b><span>countries</span></div>
         </div>
       </div>
       <div class="wr wr--purple">
