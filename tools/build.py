@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "65"  # bump to make browsers fetch fresh css/js
+V = "66"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -757,8 +757,8 @@ STREET_SETS = """
   </div>
   <div class="row photoset">
     <div class="row__head row__head--inline">
-      <h3>Winter lights</h3>
-      <p>Candles, string lights and neon on short, dark days.</p>
+      <h3>Moody vibe</h3>
+      <p>Candles, string lights and Christmas lights on short, dark days.</p>
     </div>
     <div class="photos">
       <a class="photos__item photos__item--tall" href="../../images/street/chandelier-organ.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/chandelier-organ.jpg" alt="Brass chandeliers lit in front of a church organ"></a>
@@ -766,8 +766,6 @@ STREET_SETS = """
       <a class="photos__item" href="../../images/street/flower-lights.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/flower-lights.jpg" alt="String lights and flowers along a terrace awning"></a>
       <a class="photos__item photos__item--tall" href="../../images/street/pancake-boat.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/pancake-boat.jpg" alt="Pancake boat with a lit Christmas tree on the canal at sunset"></a>
       <a class="photos__item photos__item--tall" href="../../images/street/chandeliers-window.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/chandeliers-window.jpg" alt="Chandeliers and organ pipes against a tall window"></a>
-      <a class="photos__item photos__item--tall" href="../../images/street/flower-lights-street.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/flower-lights-street.jpg" alt="Glowing bulbs in a garland of flowers above the street"></a>
-      <a class="photos__item photos__item--tall" href="../../images/street/neon-structure.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/neon-structure.jpg" alt="Neon-coloured rods and hooks of a light sculpture"></a>
     </div>
   </div>
   <div class="row photoset">
@@ -815,9 +813,9 @@ def page_street():
   <p class="case__caption">Spui, The Hague.</p>"""
     return case_page(CASES[6], "Street Photography - Alexandar Ivanov",
         "Street photography by Alexandar Ivanov: city streets, people, light and animals, sorted by mood.",
-        "I take a camera out when I walk through a city and look for light, colour and small moments. I sorted the photos by mood: moody streets, winter lights, people, blue, and animals. Click any photo to see it bigger.",
+        "I take a camera out when I walk through a city and look for light, colour and small moments. I sorted the photos by mood: moody streets, moody vibe, people, blue, and animals. Click any photo to see it bigger.",
         [("Photography", "me"), ("Colour grading", "me")],
-        [("Photos", "29"), ("Sets", "5, sorted by mood"), ("Places", "The Hague and more")],
+        [("Photos", "27"), ("Sets", "5, sorted by mood"), ("Places", "The Hague and more")],
         STREET_SETS, media=media, facts_label="The project")
 
 
