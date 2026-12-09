@@ -529,5 +529,5 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // Endless animations only run while you can see them (saves a lot of work in Chrome and Brave)
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((en) => en.target.classList.toggle("in-view", en.isIntersecting)));
-  document.querySelectorAll(".wmap__stage, .allwork").forEach((el) => io.observe(el));
-} else document.querySelectorAll(".wmap__stage, .allwork").forEach((el) => el.classList.add("in-view"));
+  document.querySelectorAll(".wmap__stage, .allwork, .faceoff, .swap").forEach((el) => io.observe(el));
+} else document.querySelectorAll(".wmap__stage, .allwork, .faceoff, .swap").forEach((el) => el.classList.add("in-view"));

@@ -556,3 +556,22 @@ html{overflow-x:clip}
 .mv__story{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--muted);max-width:62ch;margin-top:10px}
 .mv .episodes{margin-top:clamp(24px,3vw,36px)}
 .mv__facts{max-width:520px;margin-top:20px}
+
+/* Are You Mental? photo session: face-off + red/blue swap */
+.shoot{margin-top:clamp(56px,8vw,100px);padding-top:28px;border-top:1px solid var(--ink)}
+.faceoff{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;background:var(--black)}
+.faceoff__side{margin:0;aspect-ratio:4/5;overflow:hidden}
+.faceoff__side img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.faceoff__side--l img{transform:translateX(-14%);opacity:.2}
+.faceoff__side--r img{transform:translateX(14%);opacity:.2}
+.faceoff.in-view .faceoff__side img{transform:none;opacity:1}
+.faceoff__vs{position:absolute;left:50%;top:50%;width:clamp(64px,9vw,120px);aspect-ratio:1;display:grid;place-items:center;background:var(--accent);color:var(--black);font-weight:900;font-stretch:62%;font-size:clamp(32px,4.6vw,62px);line-height:1;letter-spacing:-.02em;border:3px solid var(--black);transform:translate(-50%,-50%) scale(0) rotate(-20deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .7s;z-index:2}
+.faceoff.in-view .faceoff__vs{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}
+.faceoff::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--black);transform:translateX(-50%);z-index:1}
+.swap{position:relative;margin-top:clamp(12px,1.6vw,20px);aspect-ratio:16/10;overflow:hidden;background:var(--black)}
+.swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.swap__b{opacity:0}
+.swap.in-view .swap__b{animation:swapfade 4s infinite}
+@keyframes swapfade{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media (max-width:560px){.swap{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.faceoff__side img{transform:none!important;opacity:1!important;transition:none}.faceoff__vs{transform:translate(-50%,-50%) scale(1)!important;transition:none}.swap.in-view .swap__b{animation:none}}

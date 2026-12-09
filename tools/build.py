@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "57"  # bump to make browsers fetch fresh css/js
+V = "58"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -363,13 +363,31 @@ def page_witp():
         '<div class="episodes" data-list="WITP_EPISODES"></div>')
 
 
+AYM_SHOOT = """
+  <div class="shoot">
+    <div class="row__head row__head--inline">
+      <h3>Photo session for the show</h3>
+      <p>Red corner, blue corner.</p>
+    </div>
+    <div class="faceoff">
+      <figure class="faceoff__side faceoff__side--l"><img loading="lazy" width="1280" height="1600" src="../../images/aym/side-blue.jpg" alt="Blue corner, fists up"></figure>
+      <span class="faceoff__vs" aria-hidden="true">VS</span>
+      <figure class="faceoff__side faceoff__side--r"><img loading="lazy" width="1279" height="1600" src="../../images/aym/side-red.jpg" alt="Red corner, fists up"></figure>
+    </div>
+    <div class="swap">
+      <img loading="lazy" width="1600" height="1066" src="../../images/aym/front-red.jpg" alt="Portrait in red light">
+      <img loading="lazy" width="1600" height="966" class="swap__b" src="../../images/aym/front-blue.jpg" alt="Portrait in blue light">
+    </div>
+  </div>"""
+
+
 def page_aym():
     return case_page(CASES[1], "Are You Mental? - Alexandar Ivanov",
         "Challenge series. Main camera and editor on both episodes, trailer.",
         "Two guys, a list of challenges, no polish on purpose. The tone of the show was made in the edit, from a big pile of raw footage to something that feels loose but keeps moving.",
         [("Writing", "with the team"), ("Main camera", "both episodes"), ("Editor", "both episodes"), ("Trailer", "cut by me")],
         [("Format", "challenge series"), ("Episodes", "2 + trailer"), ("Style", "raw, made in the edit")],
-        '<div class="episodes" data-list="AYM_EPISODES"></div>')
+        '<div class="episodes" data-list="AYM_EPISODES"></div>' + AYM_SHOOT)
 
 
 def page_mixup():
