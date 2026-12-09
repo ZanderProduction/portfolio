@@ -555,3 +555,74 @@ if ("IntersectionObserver" in window) {
     if (e.key === "ArrowRight") show(i + 1);
   });
 })();
+
+// Document "book" (What Is This Place? pre-production): tabs per document, pages turn like a book
+document.querySelectorAll(".book").forEach((book) => {
+  const docs = JSON.parse(book.dataset.docs);
+  const stage = book.querySelector(".book__stage");
+  const pages = book.querySelector(".book__pages");
+  const count = book.querySelector(".book__count");
+  const open = book.querySelector(".book__open");
+  const tabs = [...book.querySelectorAll(".book__tab")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let d = 0, i = 0, busy = false;
+
+  const img = (p) => {
+    const el = document.createElement("img");
+    el.src = p[0]; el.width = p[1]; el.height = p[2]; el.alt = `${docs[d].t}, page ${i + 1}`;
+    el.className = "book__page"; el.draggable = false;
+    return el;
+  };
+  const preload = () => { const n = docs[d].p[i + 1]; if (n) new Image().src = n[0]; };
+  const ui = () => {
+    const p = docs[d].p[i];
+    stage.style.aspectRatio = `${p[1]} / ${p[2]}`;
+    stage.style.setProperty("--ar", (p[1] / p[2]).toFixed(4));
+    count.textContent = `${docs[d].t} · page ${i + 1} / ${docs[d].p.length}`;
+    open.href = p[0];
+    book.classList.toggle("is-first", i === 0);
+    book.classList.toggle("is-last", i === docs[d].p.length - 1);
+    tabs.forEach((t, k) => { t.classList.toggle("is-on", k === d); t.setAttribute("aria-selected", String(k === d)); });
+    preload();
+  };
+  const show = () => { pages.replaceChildren(img(docs[d].p[i])); ui(); };
+
+  const turn = (dir) => {
+    const n = i + dir;
+    if (busy || n < 0 || n >= docs[d].p.length) return;
+    const old = pages.firstElementChild;
+    i = n;
+    const fresh = img(docs[d].p[i]);
+    if (reduce || !old) { show(); return; }
+    busy = true;
+    if (dir > 0) {
+      // the current page lifts off to the left, the next one is underneath
+      pages.prepend(fresh);
+      old.classList.add("is-turning-out");
+    } else {
+      // the previous page swings back in from the left on top
+      fresh.classList.add("is-turning-in");
+      pages.append(fresh);
+    }
+    ui();
+    setTimeout(() => { pages.replaceChildren(fresh); fresh.classList.remove("is-turning-in"); busy = false; }, 620);
+  };
+  const pick = (k) => { if (k === d) return; d = k; i = 0; busy = false; show(); };
+
+  tabs.forEach((t, k) => t.addEventListener("click", () => pick(k)));
+  book.querySelectorAll("[data-dir]").forEach((b) => b.addEventListener("click", () => turn(+b.dataset.dir)));
+  book.querySelector(".book__hit--prev").addEventListener("click", () => turn(-1));
+  book.querySelector(".book__hit--next").addEventListener("click", () => turn(1));
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+  });
+  let x0 = null;
+  stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1);
+  });
+  show();
+});

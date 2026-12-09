@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "67"  # bump to make browsers fetch fresh css/js
+V = "68"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -359,13 +359,42 @@ def case_page(x, title, desc, intro, credits, facts, extra="", caption=None, med
 """ + next_strip(p, x["slug"]) + contact_band(p) + foot(p)
 
 
+WITP_BOOK_DOCS = [{"t": "Call sheet", "p": [["../../images/witp/ep2/callsheet-1.jpg", 1600, 751]]}, {"t": "Script", "p": [["../../images/witp/ep2/script-1.jpg", 989, 1400], ["../../images/witp/ep2/script-2.jpg", 989, 1400], ["../../images/witp/ep2/script-3.jpg", 989, 1400], ["../../images/witp/ep2/script-4.jpg", 989, 1400], ["../../images/witp/ep2/script-5.jpg", 989, 1400], ["../../images/witp/ep2/script-6.jpg", 989, 1400]]}, {"t": "Storyboard", "p": [["../../images/witp/ep2/storyboard-1.jpg", 947, 665], ["../../images/witp/ep2/storyboard-2.jpg", 947, 651], ["../../images/witp/ep2/storyboard-3.jpg", 939, 663]]}, {"t": "Shot list", "p": [["../../images/witp/ep2/shotlist-1.jpg", 1400, 592]]}, {"t": "Timeline", "p": [["../../images/witp/ep2/timeline-1.jpg", 1082, 1400], ["../../images/witp/ep2/timeline-2.jpg", 1082, 1400]]}, {"t": "Rules", "p": [["../../images/witp/ep2/rules-1.jpg", 1082, 1400]]}, {"t": "Equipment", "p": [["../../images/witp/ep2/equipment-1.jpg", 1082, 1400]]}]
+
+
+def witp_book():
+    import json, html as H
+    tabs = "".join(f'<button type="button" class="book__tab{" is-on" if i == 0 else ""}" data-i="{i}">{d["t"]}<span>{len(d["p"])}</span></button>' for i, d in enumerate(WITP_BOOK_DOCS))
+    return f"""
+  <div class="preprod">
+    <div class="row__head row__head--inline">
+      <h3>Pre-production: episode 2</h3>
+      <p>The paperwork behind one shoot day. Pick a document and flip through it.</p>
+    </div>
+    <div class="book" data-docs="{H.escape(json.dumps(WITP_BOOK_DOCS))}">
+      <div class="book__tabs" role="tablist">{tabs}</div>
+      <div class="book__stage" tabindex="0" aria-label="Document viewer. Use the arrow keys to turn pages.">
+        <div class="book__pages"></div>
+        <button type="button" class="book__hit book__hit--prev" aria-label="Previous page"></button>
+        <button type="button" class="book__hit book__hit--next" aria-label="Next page"></button>
+      </div>
+      <div class="book__bar">
+        <button type="button" class="book__btn" data-dir="-1" aria-label="Previous page">←</button>
+        <span class="book__count">Page 1 / 1</span>
+        <button type="button" class="book__btn" data-dir="1" aria-label="Next page">→</button>
+        <a class="book__open" href="#" target="_blank" rel="noopener">Open page ↗</a>
+      </div>
+    </div>
+  </div>"""
+
+
 def page_witp():
     return case_page(CASES[0], "What Is This Place? - Alexandar Ivanov",
         "Reality show concept for MATTERS. Main camera on all 3 episodes, editor of episodes 2 and 3, trailer.",
         "Four blindfolded people get driven to a place they don't know. A host gives them clues until they figure out where they are. We developed the format as a team and shot three episodes to pitch it.",
         [("Concept", "with the team"), ("Main camera", "all 3 episodes"), ("Editor", "episodes 2 &amp; 3"), ("Trailer", "cut by me")],
         [("Format", "reality show concept"), ("Episodes", "3, shot to pitch"), ("With", "MATTERS")],
-        '<div class="episodes" data-list="WITP_EPISODES"></div>')
+        '<div class="episodes" data-list="WITP_EPISODES"></div>' + witp_book())
 
 
 AYM_SHOOT = """

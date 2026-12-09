@@ -599,3 +599,35 @@ html{overflow-x:clip}
 .lbox .lbox__close{top:12px;right:8px;transform:none;font-size:34px}
 @media (max-width:480px){.phead__title{font-size:clamp(38px,11vw,52px)}}
 @media (max-width:380px){.nav{gap:8px;padding-left:14px;padding-right:14px}.nav__name{font-size:14px}.nav__cv{padding:7px 8px;font-size:13px}.nav__toggle{gap:6px;padding:7px 8px;font-size:13px}}
+
+/* Pre-production "book" viewer (What Is This Place?) */
+.preprod{margin-top:clamp(56px,8vw,100px);padding-top:28px;border-top:1px solid var(--ink)}
+.book__tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(16px,2vw,24px)}
+.book__tab{border:1.5px solid var(--ink);background:none;color:inherit;font-family:inherit;font-weight:700;font-size:15px;padding:9px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;transition:background .2s,color .2s,border-color .2s}
+.book__tab span{font-size:12px;font-weight:600;opacity:.6}
+.book__tab:hover{border-color:var(--accent);color:var(--accent)}
+.book__tab.is-on{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.book__tab.is-on span{opacity:.75}
+.book__stage{position:relative;margin:0 auto;width:100%;max-width:min(100%,calc(78vh * var(--ar,0.75)));max-height:78vh;background:#fff;perspective:2200px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25);outline:none;transition:aspect-ratio .3s}
+.book__stage:focus-visible{box-shadow:0 0 0 3px var(--accent),0 30px 60px -20px rgba(0,0,0,.6)}
+/* spine shadow on the left edge, like a bound book */
+.book__stage::before{content:"";position:absolute;inset:0 auto 0 0;width:28px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0));z-index:3;pointer-events:none}
+.book__pages{position:absolute;inset:0;overflow:hidden}
+.book__page{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;backface-visibility:hidden;transform-origin:left center;user-select:none;-webkit-user-select:none}
+.book__page.is-turning-out{animation:bookout .62s cubic-bezier(.45,.05,.3,1) forwards;z-index:2;box-shadow:20px 0 40px rgba(0,0,0,.25)}
+.book__page.is-turning-in{animation:bookin .62s cubic-bezier(.45,.05,.3,1) forwards;z-index:2;box-shadow:20px 0 40px rgba(0,0,0,.25)}
+@keyframes bookout{0%{transform:rotateY(0);filter:brightness(1)}100%{transform:rotateY(-92deg);filter:brightness(.6)}}
+@keyframes bookin{0%{transform:rotateY(-92deg);filter:brightness(.6)}100%{transform:rotateY(0);filter:brightness(1)}}
+.book__hit{position:absolute;top:0;bottom:0;width:35%;background:none;border:0;padding:0;cursor:pointer;z-index:4}
+.book__hit--prev{left:0;cursor:w-resize}
+.book__hit--next{right:0;cursor:e-resize}
+.book.is-first .book__hit--prev,.book.is-last .book__hit--next{display:none}
+.book__bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.book__btn{width:44px;height:44px;border:1.5px solid var(--ink);background:none;color:inherit;font-size:18px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.book__btn:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.book.is-first .book__btn[data-dir="-1"],.book.is-last .book__btn[data-dir="1"]{opacity:.3;pointer-events:none}
+.book__count{font-weight:700;font-size:15px;min-width:14ch;text-align:center}
+.book__open{font-weight:600;font-size:14px;color:var(--muted);text-decoration:none}
+.book__open:hover{color:var(--accent)}
+@media (max-width:560px){.book__tab{font-size:14px;padding:8px 11px}.book__stage{max-height:none;max-width:100%}.book__open{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.book__page{animation:none!important}}
