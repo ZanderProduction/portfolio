@@ -755,6 +755,7 @@ STREET_SETS = """
       <a class="photos__item" href="../../images/street/night-photographer.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/night-photographer.jpg" alt="Photographer shooting a crossing at night"></a>
       <a class="photos__item photos__item--tall" href="../../images/street/jetski.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/jetski.jpg" alt="Two people on a jet ski"></a>
       <a class="photos__item" href="../../images/street/lawn.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/lawn.jpg" alt="Students on a lawn in the low sun"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/swan.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/swan.jpg" alt="Feeding a swan and geese by the water"></a>
     </div>
   </div>
   <div class="row photoset">
@@ -779,7 +780,6 @@ STREET_SETS = """
       <a class="photos__item" href="../../images/street/deer.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/deer.jpg" alt="Deer drinking from a puddle"></a>
       <a class="photos__item" href="../../images/street/goose.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/goose.jpg" alt="Canada goose staring into the lens"></a>
       <a class="photos__item" href="../../images/street/white-goose.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/white-goose.jpg" alt="White goose preening in the sun"></a>
-      <a class="photos__item photos__item--tall" href="../../images/street/swan.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/swan.jpg" alt="Feeding a swan and geese by the water"></a>
     </div>
   </div>"""
 
