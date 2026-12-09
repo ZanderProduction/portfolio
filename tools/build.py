@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "68"  # bump to make browsers fetch fresh css/js
+V = "69"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -359,7 +359,7 @@ def case_page(x, title, desc, intro, credits, facts, extra="", caption=None, med
 """ + next_strip(p, x["slug"]) + contact_band(p) + foot(p)
 
 
-WITP_BOOK_DOCS = [{"t": "Call sheet", "p": [["../../images/witp/ep2/callsheet-1.jpg", 1600, 751]]}, {"t": "Script", "p": [["../../images/witp/ep2/script-1.jpg", 989, 1400], ["../../images/witp/ep2/script-2.jpg", 989, 1400], ["../../images/witp/ep2/script-3.jpg", 989, 1400], ["../../images/witp/ep2/script-4.jpg", 989, 1400], ["../../images/witp/ep2/script-5.jpg", 989, 1400], ["../../images/witp/ep2/script-6.jpg", 989, 1400]]}, {"t": "Storyboard", "p": [["../../images/witp/ep2/storyboard-1.jpg", 947, 665], ["../../images/witp/ep2/storyboard-2.jpg", 947, 651], ["../../images/witp/ep2/storyboard-3.jpg", 939, 663]]}, {"t": "Shot list", "p": [["../../images/witp/ep2/shotlist-1.jpg", 1400, 592]]}, {"t": "Timeline", "p": [["../../images/witp/ep2/timeline-1.jpg", 1082, 1400], ["../../images/witp/ep2/timeline-2.jpg", 1082, 1400]]}, {"t": "Rules", "p": [["../../images/witp/ep2/rules-1.jpg", 1082, 1400]]}, {"t": "Equipment", "p": [["../../images/witp/ep2/equipment-1.jpg", 1082, 1400]]}]
+WITP_BOOK_DOCS = [{"t": "Script", "p": [["../../images/witp/ep2/script-1.jpg", 989, 1400], ["../../images/witp/ep2/script-2.jpg", 989, 1400], ["../../images/witp/ep2/script-3.jpg", 989, 1400], ["../../images/witp/ep2/script-4.jpg", 989, 1400], ["../../images/witp/ep2/script-5.jpg", 989, 1400], ["../../images/witp/ep2/script-6.jpg", 989, 1400]]}, {"t": "Call sheet", "p": [["../../images/witp/ep2/callsheet-1.jpg", 1600, 751]]}, {"t": "Storyboard", "p": [["../../images/witp/ep2/storyboard-1.jpg", 947, 665], ["../../images/witp/ep2/storyboard-2.jpg", 947, 651], ["../../images/witp/ep2/storyboard-3.jpg", 939, 663]]}, {"t": "Shot list", "p": [["../../images/witp/ep2/shotlist-1.jpg", 1400, 592]]}, {"t": "Timeline", "p": [["../../images/witp/ep2/timeline-1.jpg", 1082, 1400], ["../../images/witp/ep2/timeline-2.jpg", 1082, 1400]]}, {"t": "Rules", "p": [["../../images/witp/ep2/rules-1.jpg", 1082, 1400]]}, {"t": "Equipment", "p": [["../../images/witp/ep2/equipment-1.jpg", 1082, 1400]]}]
 
 
 def witp_book():
