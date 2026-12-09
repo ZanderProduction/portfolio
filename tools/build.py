@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "66"  # bump to make browsers fetch fresh css/js
+V = "67"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -753,14 +753,6 @@ STREET_SETS = """
       <a class="photos__item photos__item--tall" href="../../images/street/bmw.jpg"><img loading="lazy" width="1566" height="1800" src="../../images/street/bmw.jpg" alt="Black BMW M5 Touring on cobblestones"></a>
       <a class="photos__item photos__item--tall" href="../../images/street/tr6.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/tr6.jpg" alt="Red Triumph TR6, front view"></a>
       <a class="photos__item photos__item--tall" href="../../images/street/red-scooter.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/red-scooter.jpg" alt="Red and white scooter with a wicker basket"></a>
-    </div>
-  </div>
-  <div class="row photoset">
-    <div class="row__head row__head--inline">
-      <h3>Moody vibe</h3>
-      <p>Candles, string lights and Christmas lights on short, dark days.</p>
-    </div>
-    <div class="photos">
       <a class="photos__item photos__item--tall" href="../../images/street/chandelier-organ.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/chandelier-organ.jpg" alt="Brass chandeliers lit in front of a church organ"></a>
       <a class="photos__item photos__item--tall" href="../../images/street/christmas-street.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/christmas-street.jpg" alt="Shopping street under Christmas star lights at dusk"></a>
       <a class="photos__item" href="../../images/street/flower-lights.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/flower-lights.jpg" alt="String lights and flowers along a terrace awning"></a>
@@ -813,9 +805,9 @@ def page_street():
   <p class="case__caption">Spui, The Hague.</p>"""
     return case_page(CASES[6], "Street Photography - Alexandar Ivanov",
         "Street photography by Alexandar Ivanov: city streets, people, light and animals, sorted by mood.",
-        "I take a camera out when I walk through a city and look for light, colour and small moments. I sorted the photos by mood: moody streets, moody vibe, people, blue, and animals. Click any photo to see it bigger.",
+        "I take a camera out when I walk through a city and look for light, colour and small moments. I sorted the photos by mood: moody streets, people, blue, and animals. Click any photo to see it bigger.",
         [("Photography", "me"), ("Colour grading", "me")],
-        [("Photos", "27"), ("Sets", "5, sorted by mood"), ("Places", "The Hague and more")],
+        [("Photos", "27"), ("Sets", "4, sorted by mood"), ("Places", "The Hague and more")],
         STREET_SETS, media=media, facts_label="The project")
 
 
