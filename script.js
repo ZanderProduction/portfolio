@@ -531,3 +531,27 @@ if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((en) => en.target.classList.toggle("in-view", en.isIntersecting)));
   document.querySelectorAll(".wmap__stage, .allwork, .faceoff, .swap").forEach((el) => io.observe(el));
 } else document.querySelectorAll(".wmap__stage, .allwork, .faceoff, .swap").forEach((el) => el.classList.add("in-view"));
+
+// Photo viewer: click a photo to see it big, arrows / swipe keys to move
+(() => {
+  const items = [...document.querySelectorAll(".photos__item")];
+  if (!items.length) return;
+  const box = document.createElement("div");
+  box.className = "lbox";
+  box.innerHTML = '<img alt=""><button class="lbox__prev" aria-label="Previous photo">‹</button><button class="lbox__next" aria-label="Next photo">›</button><button class="lbox__close" aria-label="Close">×</button>';
+  document.body.appendChild(box);
+  const img = box.querySelector("img");
+  let i = 0;
+  const show = (n) => { i = (n + items.length) % items.length; img.src = items[i].href; img.alt = items[i].querySelector("img").alt; };
+  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
+  items.forEach((a, n) => a.addEventListener("click", (e) => { e.preventDefault(); show(n); box.classList.add("open"); document.body.style.overflow = "hidden"; }));
+  box.querySelector(".lbox__prev").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
+  box.querySelector(".lbox__next").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
+  box.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+})();

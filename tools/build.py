@@ -7,7 +7,7 @@ Then commit the generated index.html files.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "61"  # bump to make browsers fetch fresh css/js
+V = "62"  # bump to make browsers fetch fresh css/js
 
 CDN = "https://cdn.myportfolio.com/d1dbd0b9-d7d7-43d2-ac03-eef2bbe977e5/"
 PHOTO_ME = CDN + "96b2e4b1-38e3-4fbc-bf51-d58f5eb0c1c4_rw_1920.jpg?h=ecc4ce1cb80b5c6a9a4aa10e220d145e"
@@ -206,6 +206,11 @@ CASES = [
          tag="Social media / posters and reels / 2023 - 2025",
          line="I co-founded the society and led its PR: the look, the Instagram, and most of the posters and reels until June 2025.",
          role="Co-founder and Head of PR, one reel at 376K views"),
+    dict(slug="street-photography", title="Street Photography", home=False,
+         thumb="images/street/spui.jpg",
+         tag="Photography / The Hague and other Dutch cities",
+         line="Walking around with a camera: streets, trams, people, light, and the odd goose. Sorted by mood.",
+         role="Photography and colour grading"),
 ]
 ZANDER = dict(title="DJZander", thumb=PHOTO_CLUB,
               tag="Social content / DJ and MC business",
@@ -215,7 +220,7 @@ ZANDER = dict(title="DJZander", thumb=PHOTO_CLUB,
 
 def card(p, x, href, more="See the project →"):
     return f"""    <a class="card" href="{href}">
-      <div class="card__img"><img loading="lazy" src="{x['thumb']}" alt=""></div>
+      <div class="card__img"><img loading="lazy" src="{x['thumb'] if x['thumb'].startswith('http') else p + x['thumb']}" alt=""></div>
       <p class="tag">{x['tag']}</p>
       <h3>{x['title']}</h3>
       <p class="card__line">{x['line']}</p>
@@ -725,6 +730,71 @@ def played_map():
   </div>"""
 
 
+STREET_SETS = """
+  <div class="row photoset">
+    <div class="row__head row__head--inline">
+      <h3>Moody streets</h3>
+      <p>Muted, warm and teal tones. Grey Dutch days, graded dark.</p>
+    </div>
+    <div class="photos">
+      <a class="photos__item photos__item--tall" href="../../images/street/passage.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/passage.jpg" alt="De Passage shopping arcade with Christmas lights"></a>
+      <a class="photos__item" href="../../images/street/tram-cargo-bike.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/tram-cargo-bike.jpg" alt="Cargo bike passing an HTM tram"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/pink-tram.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/pink-tram.jpg" alt="Pink tram 10 to Scheveningen Noord"></a>
+      <a class="photos__item" href="../../images/street/dome-lights.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/dome-lights.jpg" alt="Glass dome ringed with lights, seen from below"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/bmw.jpg"><img loading="lazy" width="1566" height="1800" src="../../images/street/bmw.jpg" alt="Black BMW M5 Touring on cobblestones"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/tr6.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/tr6.jpg" alt="Red Triumph TR6, front view"></a>
+    </div>
+  </div>
+  <div class="row photoset">
+    <div class="row__head row__head--inline">
+      <h3>People in the city</h3>
+      <p>Moments that happen in a second, by day and by night.</p>
+    </div>
+    <div class="photos">
+      <a class="photos__item photos__item--tall" href="../../images/street/jump.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/jump.jpg" alt="Jumping in the middle of a shopping street"></a>
+      <a class="photos__item" href="../../images/street/night-photographer.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/night-photographer.jpg" alt="Photographer shooting a crossing at night"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/jetski.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/jetski.jpg" alt="Two people on a jet ski"></a>
+      <a class="photos__item" href="../../images/street/lawn.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/lawn.jpg" alt="Students on a lawn in the low sun"></a>
+    </div>
+  </div>
+  <div class="row photoset">
+    <div class="row__head row__head--inline">
+      <h3>Blue</h3>
+      <p>Hard light, deep skies and a lot of blue.</p>
+    </div>
+    <div class="photos">
+      <a class="photos__item photos__item--tall" href="../../images/street/bridge-blue.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/bridge-blue.jpg" alt="Footbridge under a deep blue sky"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/sun-bridge.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/sun-bridge.jpg" alt="Sunstar over a bridge, a walker in silhouette"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/verboden.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/verboden.jpg" alt="Verboden afval te deponeren sign under a bridge by the river"></a>
+      <a class="photos__item" href="../../images/street/stained-glass.jpg"><img loading="lazy" width="1800" height="1340" src="../../images/street/stained-glass.jpg" alt="Colourful stained-glass ceiling"></a>
+      <a class="photos__item" href="../../images/street/skyline-night.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/skyline-night.jpg" alt="The Hague skyline and Mauritshuis at blue hour"></a>
+    </div>
+  </div>
+  <div class="row photoset">
+    <div class="row__head row__head--inline">
+      <h3>Animals</h3>
+      <p>The city's other residents.</p>
+    </div>
+    <div class="photos">
+      <a class="photos__item" href="../../images/street/deer.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/deer.jpg" alt="Deer drinking from a puddle"></a>
+      <a class="photos__item" href="../../images/street/goose.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/goose.jpg" alt="Canada goose staring into the lens"></a>
+      <a class="photos__item" href="../../images/street/white-goose.jpg"><img loading="lazy" width="1800" height="1350" src="../../images/street/white-goose.jpg" alt="White goose preening in the sun"></a>
+      <a class="photos__item photos__item--tall" href="../../images/street/swan.jpg"><img loading="lazy" width="1350" height="1800" src="../../images/street/swan.jpg" alt="Feeding a swan and geese by the water"></a>
+    </div>
+  </div>"""
+
+
+def page_street():
+    media = """<a class="photos__item photos__hero" href="../../images/street/spui.jpg"><img width="1800" height="1350" src="../../images/street/spui.jpg" alt="Spui metro entrance in The Hague"></a>
+  <p class="case__caption">Spui, The Hague.</p>"""
+    return case_page(CASES[6], "Street Photography - Alexandar Ivanov",
+        "Street photography by Alexandar Ivanov: city streets, people, light and animals, sorted by mood.",
+        "I take a camera out when I walk through a city and look for light, colour and small moments. I sorted the photos by mood: moody streets, people, blue, and animals. Click any photo to see it bigger.",
+        [("Photography", "me"), ("Colour grading", "me")],
+        [("Photos", "20"), ("Sets", "4, sorted by mood"), ("Places", "The Hague and more")],
+        STREET_SETS, media=media, facts_label="The project")
+
+
 def write(rel, html):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -743,6 +813,7 @@ if __name__ == "__main__":
     write("work/music-videos/index.html", page_vsa())
     write("work/vsa-music-videos/index.html", REDIRECT.format(to="../music-videos/"))
     write("work/bulgarian-society-leeuwarden/index.html", page_bsl())
+    write("work/street-photography/index.html", page_street())
     write("work/social-content/index.html", REDIRECT.format(to="../../dj/#content"))
     write("dj/index.html", page_dj())
     write("about/index.html", page_about())

@@ -577,3 +577,20 @@ html{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.faceoff__side img{transform:none!important;opacity:1!important;transition:none}.faceoff__vs{transform:translate(-50%,-50%) scale(1)!important;transition:none}.swap.in-view .swap__b{animation:none}}
 .ep2thumb{margin:0 0 clamp(16px,2vw,24px);max-width:420px}
 .ep2thumb img{display:block;width:100%;height:auto}
+/* Street Photography: mood sets + click to enlarge */
+.photoset{margin-top:clamp(48px,7vw,88px)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(150px,19vw,280px);grid-auto-flow:dense;gap:clamp(8px,1.2vw,14px)}
+.photos__item{display:block;overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+.photos__item--tall{grid-row:span 2}
+.photos__item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.photos__hero{grid-row:auto}
+.photos__hero img{height:auto}
+@media (max-width:640px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw}}
+.photos__item:hover img{transform:scale(1.03)}
+.photos__hero{margin-bottom:0}
+.lbox{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(5,10,8,.94);padding:clamp(12px,3vw,40px);cursor:zoom-out}
+.lbox.open{display:grid}
+.lbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lbox button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink);font-size:44px;padding:16px;cursor:pointer}
+.lbox .lbox__prev{left:4px}.lbox .lbox__next{right:4px}
+.lbox .lbox__close{top:12px;right:8px;transform:none;font-size:34px}
