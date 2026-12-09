@@ -575,5 +575,5 @@ html{overflow-x:clip}
 @keyframes swapfade{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
 @media (max-width:560px){.swap{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.faceoff__side img{transform:none!important;opacity:1!important;transition:none}.faceoff__vs{transform:translate(-50%,-50%) scale(1)!important;transition:none}.swap.in-view .swap__b{animation:none}}
-.ep2thumb{margin:clamp(12px,1.6vw,20px) 0 0}
+.ep2thumb{margin:0 0 clamp(16px,2vw,24px);max-width:420px}
 .ep2thumb img{display:block;width:100%;height:auto}
