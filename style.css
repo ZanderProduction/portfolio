@@ -597,3 +597,5 @@ html{overflow-x:clip}
 .lbox button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink);font-size:44px;padding:16px;cursor:pointer}
 .lbox .lbox__prev{left:4px}.lbox .lbox__next{right:4px}
 .lbox .lbox__close{top:12px;right:8px;transform:none;font-size:34px}
+@media (max-width:480px){.phead__title{font-size:clamp(38px,11vw,52px)}}
+@media (max-width:380px){.nav{gap:8px;padding-left:14px;padding-right:14px}.nav__name{font-size:14px}.nav__cv{padding:7px 8px;font-size:13px}.nav__toggle{gap:6px;padding:7px 8px;font-size:13px}}
