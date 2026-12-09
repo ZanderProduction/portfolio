@@ -543,8 +543,8 @@ if ("IntersectionObserver" in window) {
   const img = box.querySelector("img");
   let i = 0;
   const show = (n) => { i = (n + items.length) % items.length; img.src = items[i].href; img.alt = items[i].querySelector("img").alt; };
-  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
-  items.forEach((a, n) => a.addEventListener("click", (e) => { e.preventDefault(); show(n); box.classList.add("open"); document.body.style.overflow = "hidden"; }));
+  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; document.body.style.paddingRight = ""; };
+  items.forEach((a, n) => a.addEventListener("click", (e) => { e.preventDefault(); show(n); const sb = window.innerWidth - document.documentElement.clientWidth; document.body.style.paddingRight = sb ? sb + "px" : ""; box.classList.add("open"); document.body.style.overflow = "hidden"; }));
   box.querySelector(".lbox__prev").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
   box.querySelector(".lbox__next").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
   box.addEventListener("click", close);
